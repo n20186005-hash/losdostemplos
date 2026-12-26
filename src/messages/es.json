@@ -245,7 +245,7 @@
       },
       {
         "heading": "3. Servicios de Terceros",
-        "content": "Nuestro sitio web puede utilizar servicios de terceros como Google Maps (para mapas integrados y datos de ubicación) y Google Analytics (para análisis de tráfico). Estos servicios tienen sus propias políticas de privacidad."
+        "content": "Nuestro sitio web puede utilizar servicios de terceros como Google Maps (para mapas integrados y datos de ubicación) y Google Analytics (para análisis de tráfico). Estos servicios tienen sus propias políticas de privacidad. Al abrir el enlace del tiempo, accedes al portal del Servicio Meteorológico Nacional. Esta guía no solicita datos meteorológicos automáticamente ni pide tu ubicación."
       },
       {
         "heading": "4. Sus Derechos",
@@ -429,8 +429,9 @@
   },
   "weather": {
     "eyebrow": "Clima y consejos",
-    "title": "Clima en vivo y previsión a 7 días",
-    "subtitle": "No basta con ver la temperatura: te ayudamos a decidir qué ponerte, qué plan hacer y qué llevar.",
+    "title": "Pronóstico oficial del tiempo",
+    "subtitle": "Antes de tu visita, selecciona Guadalajara, Jalisco en el portal del Servicio Meteorológico Nacional.",
+    "officialForecast": "Consultar el pronóstico oficial",
     "loading": "Consultando el clima de hoy…",
     "retry": "Reintentar",
     "error": "Ahora mismo no podemos obtener el clima. Inténtalo en un momento.",
@@ -612,7 +613,7 @@
         ]
       }
     ],
-    "neutralNote": "Todas las referencias son descriptivas y de tipo genérico. Este es un sitio de divulgación sin fines de lucro y no recomendamos comercios específicos."
+    "neutralNote": "Todas las referencias son descriptivas y generales. Esta guía independiente no recomienda comercios específicos."
   },
   "facilities": {
     "title": "Servicios al visitante y alrededores",
@@ -652,7 +653,7 @@
   },
   "education": {
     "title": "Cultura, ciencia y responsabilidad del visitante",
-    "subtitle": "Somos un proyecto de divulgación sin fines de lucro: explicamos el patrimonio de forma objetiva y sin promocionar comercios.",
+    "subtitle": "Somos una guía independiente de visita. Explicamos el patrimonio local y ofrecemos información para visitantes.",
     "blocks": [
       {
         "title": "Claves de arquitectura y cultura",

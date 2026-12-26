@@ -245,7 +245,7 @@
       },
       {
         "heading": "3. Third-Party Services",
-        "content": "Our website may use third-party services such as Google Maps (for embedded maps and location data) and Google Analytics (for traffic analysis). These services have their own privacy policies."
+        "content": "Our website may use third-party services such as Google Maps (for embedded maps and location data) and Google Analytics (for traffic analysis). These services have their own privacy policies. Opening the weather link takes you to the Mexican National Meteorological Service website. This guide does not automatically request forecast data or your location."
       },
       {
         "heading": "4. Your Rights",
@@ -429,8 +429,9 @@
   },
   "weather": {
     "eyebrow": "Weather",
-    "title": "Live weather & 7-day forecast",
-    "subtitle": "Temperature alone is not enough — we turn the forecast into what to wear, what to do and what to bring.",
+    "title": "Official weather forecast",
+    "subtitle": "Select Guadalajara, Jalisco on the Mexican National Meteorological Service website before your visit.",
+    "officialForecast": "Open the official forecast",
     "loading": "Checking today’s weather…",
     "retry": "Try again",
     "error": "Weather is temporarily unavailable. Please try again shortly.",
@@ -612,7 +613,7 @@
         ]
       }
     ],
-    "neutralNote": "All references are descriptive and type-generic. This is a non-profit educational site and does not recommend specific businesses."
+    "neutralNote": "All references are descriptive and general. This independent guide does not recommend specific businesses."
   },
   "facilities": {
     "title": "Visitor Services & Nearby Facilities",
@@ -652,7 +653,7 @@
   },
   "education": {
     "title": "Heritage Notes & Visitor Responsibility",
-    "subtitle": "We are a professional non-profit educational site: we explain heritage objectively without promoting businesses.",
+    "subtitle": "We are an independent visitor guide. We explain local heritage and practical visitor information.",
     "blocks": [
       {
         "title": "Architecture & culture quick guide",

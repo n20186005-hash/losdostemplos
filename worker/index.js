@@ -1,51 +1,7 @@
-// Cloudflare Worker：静态资源 + 天气数据代理（带边缘缓存）
-// 页面仍为纯静态导出，动态天气通过本 Worker 提供的 /api/weather 获取。
-
-const WEATHER_API =
-  'https://api.open-meteo.com/v1/forecast?latitude=20.6719739&longitude=-103.3472266&current=weather_code,temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,wind_speed_10m,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,precipitation_probability_max,sunrise,sunset&timezone=America%2FMexico_City&forecast_days=7&wind_speed_unit=kmh&alerts=true';
-
-async function handleWeather(ctx) {
-  const cached = await caches.default.match(WEATHER_API);
-  if (cached) return cached;
-
-  try {
-    const upstream = await fetch(WEATHER_API, {
-      headers: { accept: 'application/json' },
-      cf: { cacheTtl: 600 },
-    });
-    if (!upstream.ok) throw new Error(`upstream ${upstream.status}`);
-
-    const data = await upstream.json();
-    const payload = JSON.stringify({
-      ok: true,
-      fetchedAt: new Date().toISOString(),
-      current: data.current,
-      daily: data.daily,
-      alerts: data.alerts,
-    });
-
-    const response = new Response(payload, {
-      status: 200,
-      headers: {
-        'content-type': 'application/json; charset=utf-8',
-        'cache-control': 'public, max-age=600',
-      },
-    });
-    ctx.waitUntil(caches.default.put(WEATHER_API, response.clone()));
-    return response;
-  } catch (err) {
-    return new Response(JSON.stringify({ ok: false }), {
-      status: 502,
-      headers: {
-        'content-type': 'application/json',
-        'cache-control': 'no-store',
-      },
-    });
-  }
-}
+// Cloudflare Worker: static assets and the retired weather endpoint.
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     // 0) Canonical host: redirect www -> apex and http -> https (P0 from SEO audit).
@@ -59,9 +15,12 @@ export default {
       return Response.redirect(target.toString(), 301);
     }
 
-    // 1) 天气数据代理
+    // 1) Retired weather endpoint.
     if (url.pathname === '/api/weather') {
-      return handleWeather(ctx);
+      return new Response(null, {
+        status: 410,
+        headers: { 'Cache-Control': 'no-store' },
+      });
     }
 
     // 2) 站点根路径默认跳转到西班牙语首页
